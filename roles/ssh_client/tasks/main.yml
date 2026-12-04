@@ -18,10 +18,10 @@
     path: "{{ ansible_facts['user_dir'] }}/.ssh/config"
     marker: "# {mark} ANSIBLE MANAGED BLOCK - GLOBAL RULES"
     block: |
-      IgnoreUnknown UseKeychain
-      UseKeychain yes
-      AddKeysToAgent yes
-      FingerprintHash md5
+      Host *
+      {% for opt in ssh_client_global_options + ssh_client_global_options_extra %}
+        {{ opt }}
+      {% endfor %}
 
 - name: configure SSH client config hosts rules
   ansible.builtin.blockinfile:
