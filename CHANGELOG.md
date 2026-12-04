@@ -2,6 +2,12 @@
 
 All notable changes to the `blacknell.ansible_roles` collection.
 
+## 1.20.1
+
+### Added
+
+- ssh_client: make SSH client global options configurable per host
+
 ## 1.20.0
 
 ### Added
