@@ -7,3 +7,10 @@ ssh_client_authorized_key: "{{ ssh_authorized_key | default('') }}"
 # Host rules written to ~/.ssh/config. Falls back to ssh_config_hosts_block,
 # the name the tasks used to read, then to the role's files/config-hosts.
 ssh_client_config_hosts_block: "{{ ssh_config_hosts_block | default(lookup('ansible.builtin.file', 'config-hosts')) }}"
+
+ssh_client_global_options:
+  - IgnoreUnknown UseKeychain
+  - UseKeychain yes
+  - AddKeysToAgent yes
+  - FingerprintHash md5
+ssh_client_global_options_extra: []
