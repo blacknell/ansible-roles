@@ -183,10 +183,18 @@ EOF
                 script {
                     if (fileExists('release.version')) {
                         def v = readFile('release.version').trim()
-                        slackSend color: 'good',
+                        def message = "blacknell.ansible_roles *${v}* released: https://github.com/blacknell/ansible-roles/releases/tag/${v}\n" +
+                                      "*IMPORTANT:* install it in every repo that uses it: `ansible-galaxy collection install -r requirements.yml --force`"
+                        // One slackSend per workspace: Jenkins' default one
+                        // (paulblacknell), then the Nomad workspace
+                        // (nomadsailing) as the nomad bosun bot.
+                        slackSend color: 'good', channel: '#jenkins-ci', message: message
+                        slackSend teamDomain: 'nomadsailing',
+                                  tokenCredentialId: 'nomadworkspace-slack-bot-nomad-bosun',
+                                  botUser: true,
+                                  color: 'good',
                                   channel: '#nomad-website',
-                                  message: "blacknell.ansible_roles *${v}* released: https://github.com/blacknell/ansible-roles/releases/tag/${v}\n" +
-                                           "*IMPORTANT:* install it in every repo that uses it: `ansible-galaxy collection install -r requirements.yml --force`"
+                                  message: message
                     }
                 }
             }
