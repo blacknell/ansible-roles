@@ -2,6 +2,16 @@
 
 All notable changes to the `blacknell.ansible_roles` collection.
 
+## 1.21.0
+
+### Changed
+
+- fail2ban: the Apache and Frigate jails post bans to Slack with the bot token (`fail2ban_slack_bot_token` and `fail2ban_slack_channel`), as `repeat-offenders` and the summary already did
+
+### Removed
+
+- fail2ban: **breaking** the Slack webhook. `fail2ban_slack_webhook_env_var` and `fail2ban_slack_webhook_url` are gone, the `FAIL2BAN_SLACK_WEBHOOK` env var is no longer read, and `slack-notify.conf` is deleted from hosts. Set the bot token and channel before upgrading, or the Apache and Frigate jails stop posting to Slack
+
 ## 1.20.2
 
 ### Fixed

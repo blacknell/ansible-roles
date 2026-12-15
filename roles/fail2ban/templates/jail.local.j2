@@ -14,10 +14,15 @@ action = %(action_)s
 {% if xarf and fail2ban_xarf_sender | length > 0 %}
          %(action_xarf_report)s[sender="{{ fail2ban_xarf_sender }}", bcc="{{ fail2ban_xarf_sender }}", service="http", port="443"]
 {% endif %}
-{% if slack and fail2ban_slack_webhook_url | length > 0 %}
-         %(action_slack_notify)s[slack_webhook_url="{{ fail2ban_slack_webhook_url }}"]
-{% endif %}
+{% if slack %}
+{{ slack_action() }}
+{%- endif %}
 {{ mqtt_action() }}
+{%- endmacro %}
+{% macro slack_action() -%}
+{% if fail2ban_slack_bot_token | length > 0 and fail2ban_slack_channel | length > 0 %}
+         %(action_slack_chatmsg)s[slack_bot_token="{{ fail2ban_slack_bot_token }}", slack_channel="{{ fail2ban_slack_channel }}"]
+{% endif %}
 {%- endmacro %}
 {% macro mqtt_action() -%}
 {% if fail2ban_mqtt_enabled | bool and fail2ban_mqtt_password | length > 0 %}
@@ -37,7 +42,6 @@ apache_error_logpath  = {{ fail2ban_apache_error_logpath }}
 
 action_abuseipdb = abuseipdb
 action_mqtt_notify = mqtt-notify
-action_slack_notify = slack-notify
 action_slack_chatmsg = slack-chatmsg
 action_xarf_report = xarf-login-attack-custom
 action_ipthreat = ipthreat
@@ -180,9 +184,7 @@ bantime   = 4w
 findtime  = 28d
 maxretry  = 2
 action = %(action_)s
-{% if fail2ban_slack_bot_token | length > 0 and fail2ban_slack_channel | length > 0 %}
-         %(action_slack_chatmsg)s[slack_bot_token="{{ fail2ban_slack_bot_token }}", slack_channel="{{ fail2ban_slack_channel }}"]
-{% endif %}
+{{ slack_action() -}}
 {% if fail2ban_xarf_sender | length > 0 %}
          %(action_xarf_report)s[sender="{{ fail2ban_xarf_sender }}", bcc="{{ fail2ban_xarf_sender }}", service="http", port="443"]
 {% endif %}

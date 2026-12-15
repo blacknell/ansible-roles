@@ -32,10 +32,14 @@ local bans.
 |---|---|---|---|
 | AbuseIPDB key | `ABUSEIPDB_KEY` | `fail2ban_abuseipdb_key_env_var` | `fail2ban_abuseipdb_apikey` |
 | IPThreat key | `IPTHREAT_KEY` | `fail2ban_ipthreat_key_env_var` | `fail2ban_ipthreat_apikey` |
-| Slack webhook (per-ban messages) | `FAIL2BAN_SLACK_WEBHOOK` | `fail2ban_slack_webhook_env_var` | `fail2ban_slack_webhook_url` |
-| Slack bot token (repeat offenders, summary) | `FAIL2BAN_SLACK_BOT_TOKEN` | `fail2ban_slack_bot_token_env_var` | `fail2ban_slack_bot_token` |
+| Slack bot token (ban messages, summary) | `FAIL2BAN_SLACK_BOT_TOKEN` | `fail2ban_slack_bot_token_env_var` | `fail2ban_slack_bot_token` |
 | Slack channel for the bot | `FAIL2BAN_SLACK_CHANNEL` | `fail2ban_slack_channel_env_var` | `fail2ban_slack_channel` |
 | MQTT password | `MQTT_PASSWORD` | `fail2ban_mqtt_password_env_var` | `fail2ban_mqtt_password` |
+
+Slack ban messages need both the bot token and the channel. The bot needs the
+`chat:write` scope and must be in the channel. The `apache`, `apache-overflows`,
+`apache-badbots`, `apache-nohome`, `apache-404`, `apache-frigate` and
+`repeat-offenders` jails post to Slack.
 
 ## Role Variables
 

@@ -11,14 +11,10 @@ argument_specs:
         type: str
         default: IPTHREAT_KEY
         description: Controller env var holding the IPThreat API key.
-      fail2ban_slack_webhook_env_var:
-        type: str
-        default: FAIL2BAN_SLACK_WEBHOOK
-        description: Controller env var holding the Slack incoming webhook URL for per-ban messages.
       fail2ban_slack_bot_token_env_var:
         type: str
         default: FAIL2BAN_SLACK_BOT_TOKEN
-        description: Controller env var holding the Slack bot token (repeat-offenders jail and summary).
+        description: Controller env var holding the Slack bot token (ban messages and summary).
       fail2ban_slack_channel_env_var:
         type: str
         default: FAIL2BAN_SLACK_CHANNEL
@@ -33,15 +29,12 @@ argument_specs:
       fail2ban_ipthreat_apikey:
         type: str
         description: IPThreat API key. Defaults to the env var above; empty disables reporting.
-      fail2ban_slack_webhook_url:
-        type: str
-        description: Slack webhook URL. Defaults to the env var above; empty disables it.
       fail2ban_slack_bot_token:
         type: str
-        description: Slack bot token. Defaults to the env var above.
+        description: Slack bot token. Defaults to the env var above; empty disables ban messages.
       fail2ban_slack_channel:
         type: str
-        description: Slack channel ID for the bot. Defaults to the env var above.
+        description: Slack channel ID for the bot. Defaults to the env var above; empty disables ban messages.
       fail2ban_mqtt_password:
         type: str
         description: MQTT password. Defaults to the env var above.

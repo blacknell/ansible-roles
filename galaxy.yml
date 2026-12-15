@@ -1,6 +1,6 @@
 namespace: blacknell
 name: ansible_roles
-version: 1.20.2
+version: 1.21.0
 readme: README.md
 authors:
   - Paul Blacknell
