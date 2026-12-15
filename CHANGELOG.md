@@ -2,6 +2,13 @@
 
 All notable changes to the `blacknell.ansible_roles` collection.
 
+## 1.20.2
+
+### Fixed
+
+- fail2ban: `--check` no longer fails on hosts where fail2ban isn't installed yet. The service start and restart are skipped when the install is only simulated
+- fail2ban: `jail.local` is kept out of `--diff` output, as it holds API keys and Slack tokens
+
 ## 1.20.1
 
 ### Added
